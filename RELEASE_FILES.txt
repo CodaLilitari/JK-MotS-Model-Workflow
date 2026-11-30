@@ -7,6 +7,7 @@ README.md
 RELEASE_FILES.txt
 VALIDATION.md
 docs/research/2026-11-26-face-and-leg-ownership.md
+docs/research/2026-11-30-droideka-companion-model.md
 skills/jk-mots-model-workflow/SKILL.md
 skills/jk-mots-model-workflow/agents/openai.yaml
 skills/jk-mots-model-workflow/assets/finding-report.md
@@ -35,6 +36,7 @@ skills/jk-mots-model-workflow/references/community-discord-model-methods.md
 skills/jk-mots-model-workflow/references/community-discord-research.md
 skills/jk-mots-model-workflow/references/community-modeling-research.md
 skills/jk-mots-model-workflow/references/community-surface-research.md
+skills/jk-mots-model-workflow/references/companion-models-and-stretch-bands.md
 skills/jk-mots-model-workflow/references/compatibility.md
 skills/jk-mots-model-workflow/references/downloaded-corpus.md
 skills/jk-mots-model-workflow/references/downloaded-material-tools.md
