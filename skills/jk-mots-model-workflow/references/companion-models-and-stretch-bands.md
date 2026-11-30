@@ -26,7 +26,9 @@ dominant bone or split the triangle.
 - The limit is per puppet, not per actor. Any thing whose template has `puppet=` gets its own puppet, even a
   `type=cog` prop; a PUP with only `joints` / `end` is enough.
 - `CreateThing(template, body)` takes the body's orientation; `AttachThingToThingEx(part, body, 0x8)` keeps it
-  placed and turned with the body. Two KEYs started in one COG call run on the same clock.
+  placed on the body. It turns with the body only when the body turns through physics
+  (`sithCollision_RotateThing`); `SetThingLook` and the AI's own turning leave it as it was. Two KEYs started in
+  one COG call run on the same clock.
 - A 3DO node is rigid, but its KEY track may change every frame. That is what makes a band follow a stretch.
 
 The source citations are in the Blender-Sith module docstrings named below and in the
@@ -64,12 +66,38 @@ In the level: add the companion's template (`type=cog`, `model3d=`, `puppet=`, `
 raise the `World templates` and, if full, `World puppets` counts, list the PUP, and attach the COG to the body
 thing. The COG creates and attaches each companion at startup and plays every action on the body and all
 companions in one call (`SendMessageEx(cog, user0, action, priority, flags, 0)`). Keep KEY markers in the body's
-KEYs only; a companion would raise them again. An AI class that plays KEYs itself needs the same pairing.
+KEYs only; a companion would raise them again. For an enemy driven by an AI class, see the next section.
 
 Blender-Sith: `sith.model.companionModel` has `splitCompanions`, `companionPup`, `companionTemplate` and
 `companionCog`; `sith.audit.hierarchylinks.auditHierarchyLinks` checks the child/sibling links the engine walks.
 The fork's [companion-model guide](https://github.com/CodaLilitari/blender-sith/blob/red/companion-models-20261130/docs/companion-models.md)
 shows the calls.
+
+## As an NPC
+
+The Droideka ran as an enemy with a template, an AI class and a class COG (Red, 2026-11-30). What it took:
+
+- **The class COG plays every KEY**, on the body and the companion in one call, chosen from its own state
+  (rolling, deploying, deployed, firing, undeploying). Both PUPs have no modes, so the engine never starts a KEY
+  on one model alone; the AI class has no fire instinct, so the COG fires.
+- **The class COG turns both models** with the same `SetThingLook` vector. The template's `maxrotthrust=0` keeps
+  the AI from turning the body on its own (the AI writes the orientation, which leaves the companion behind).
+- **Standing still means two AI modes**: 0x2000 stops the instincts; clear 0x1 as well, or `sithAI_Tick` keeps
+  moving the actor.
+- **The companion runs the clock.** Name the class COG in both templates; the level then holds two instances,
+  and the companion's pulse and timer drive the droid. A level COG that names a thing without `nolink` receives
+  that thing's pulses and timers, so a clock on the body would reach the level's own scripts.
+- **Nested messages share the instance.** A message caused by a verb inside a handler (a bolt hitting another
+  droid, an explosion) runs at once in the same COG instance and overwrites its symbols. Store the state and set
+  the next timer before such verbs; give firing and dying code their own variables; explode last.
+- **State in user data as bit fields**, read back with `&`: COG arithmetic is floating point and an assignment
+  keeps the value's type, so a division does not truncate.
+- **Level counts.** `World cogs` holds placed COGs plus one instance per template that names a COG, and JED writes
+  the exact sum: raise it by one per new class-COG template, or the class COG is silently absent
+  (`GetThingClassCog` returns -1). Raise `World scripts` for the new script if that list is full.
+- **Stand it on the floor.** An actor stands at `max(insert offset z, size + 0.005)` above the floor; actors ignore
+  `movesize`. Raise the insert offset to that height and lower the root and its KEY entries by the same amount in
+  every model of the actor (Blender-Sith `sith.model.actorStance.raiseOrigin`).
 
 ## Check before calling it done
 
@@ -96,8 +124,19 @@ OpenJKDF2's Linux agent workspace (CodaLilitari/OpenJKDF2-MotS-Fixes `main`, bui
   alone. Pixels the companion adds must lie on openings of the body alone, never elsewhere; held frames must
   be stable; live frames must have no separate pieces.
 
-Software OpenGL and an OpenJKDF2 lineup are evidence of loading and drawing, not retail or gameplay acceptance.
-Run the original executable and a gameplay scene before claiming either.
+For an NPC, play it against Kyle in a real level and let a test COG drive the scene:
+
+- Fix the view on a ghost with `SetCameraFocus(0, ghost)` and give Kyle actor flag 0x800000; otherwise OpenJKDF2
+  turns to its orbiting idle camera after 30 s without input.
+- Declare the NPCs in the test COG with `nolink`, or their pulses and timers run its handlers.
+- Teleport Kyle out of sight and back to test losing and finding him; kill with `DamageThing` of each damage type
+  in each state you care about; heal Kyle on a timer and read his shields (`GetInv(player, 60)`), which take bolt
+  damage before his health.
+- Trace with `jkStringOutput(-3, -1)`: the text reaches `engine.stdout.log`. Print the companion's distance from
+  the body and the dot product of their look vectors every half second.
+
+Software OpenGL and OpenJKDF2 runs are evidence of loading, drawing and behaviour, not retail acceptance. Run the
+original executable before claiming it.
 
 ## What the Droideka measured
 
@@ -108,5 +147,7 @@ Run the original executable and a gameplay scene before claiming either.
 | Body and companion, 103 blend nodes | 0.0081 (0.0162 at the telescoping reaches) |
 
 Plain triangles stayed exact throughout. In 75 OpenJKDF2 runs in both MAT editions the companion stayed on the
-body; thin stripes remained where the source stretches the neck panel 4.3 times. Details and hashes:
+body; thin stripes remained where the source stretches the neck panel 4.3 times. As an NPC against Kyle in
+JK1MP `m2.jkl`, both editions, every droid went through every state and the companion stayed at 0.000000 JKU
+from the body with identical look vectors in all 268 traced samples. Details and hashes:
 [Droideka case](https://github.com/CodaLilitari/JK-MotS-Model-Workflow/blob/main/docs/research/2026-11-30-droideka-companion-model.md).
