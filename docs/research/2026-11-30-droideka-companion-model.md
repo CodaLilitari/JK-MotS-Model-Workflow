@@ -57,7 +57,33 @@ from behind.
 The Linux build crashed at level start whenever the game folder held a loose `jkl\` folder: `static.jkl` then failed
 to open and `sithCog_ProcessCogs` read the freed static world. Scene files in a GOB avoided it.
 
-Retail JK.EXE, a GPU renderer and gameplay were not tested; acceptance rests with Coda.
+Retail JK.EXE, a GPU renderer and gameplay were not tested in that lineup; acceptance rests with Coda.
+
+## As an NPC
+
+Later the same day the two models became an enemy: a template, an AI class (LookForTarget, Listen, Follow,
+OpenDoors; no fire instinct) and a class COG that rolls the droid after the player, deploys it within 1.7 units,
+fires both guns, halves energy damage while deployed, undeploys after 2 s without sight and blows it up when
+killed. Every KEY starts on both models in one call and the COG turns both models with the same vector. Two droids
+played against Kyle in JK1MP `m2.jkl` with its stock things, in both editions, in the same OpenJKDF2 build. A test
+COG sent Kyle out of sight and back, then killed one droid deployed (energy) and one rolling (explosion). Six runs
+(two views and a trace per edition), 85 captures each: every droid went through every state in order, both died
+where the script killed them, and a trace every half second found the companion at 0.000000 JKU from the body with
+identical look vectors in all 268 samples. Kyle's shields fell from 100 to 15 and 30.
+
+| Rule found | Source |
+| --- | --- |
+| `World cogs` counts placed COGs plus one instance per template that names a COG; JED writes the exact sum (m2: 13 + 28 = 41). Without a free slot the class COG is silently absent | `sithCog_Load`; `GetThingClassCog` returned -1, also for the stock `actor_atst.cog` |
+| Actors and players ignore `movesize`; an actor stands at `max(insert offset z, size + 0.005)` above the floor | `sithThing_ParseThingArg` (`THINGPARAM_MOVESIZE`), `sithPhysics_GetThingHeight`; measured 0.085 for size 0.08 |
+| The AI turns an actor by writing its orientation; an attached thing does not turn with it | `sithAI_Tick`; only `sithCollision_RotateThing` turns attached things |
+| AI mode 0x2000 stops the instincts but not the movement while mode 0x1 is set | `sithAI_EmitEvent`, `sithAI_Tick` |
+| A message caused inside a handler runs at once in the same COG instance, on the same symbols | `sithCogExec_ExecuteMessage`; a bolt hitting the other droid froze the firing droid |
+| COG arithmetic is floating point and an assignment keeps the value's type | `sithCogExec_FloatOps`, `COG_OPCODE_ASSIGN` |
+| A level COG that names a thing without `nolink` receives its pulses and timers | `sithCog_UpdateThingTimer` sends both through `sithCog_ThingSendMessageEx`, which reaches the class COG and linked COGs |
+| OpenJKDF2 turns to an idle camera after 30 s without input unless the player has actor flag 0x800000 | `sithControl` |
+
+The models were raised to stand on the floor (insert offset and root at 0.085); every posed vertex moved by
+exactly that (worst 3e-9 JKU over 952 posed frames per edition). Retail JK.EXE was not run.
 
 ## Fingerprints
 
@@ -65,5 +91,7 @@ Retail JK.EXE, a GPU renderer and gameplay were not tested; acceptance rests wit
 | --- | --- |
 | Candidate GOB, indexed8 | `d19a73d7719ff52fea859277b427e197719df17d9f99fa07843d43e0661f647b` |
 | Candidate GOB, rgb565 | `4e6891e846d81fbb41a988453d702be60e77586d7cb43059d0d16f73263ee255` |
+| NPC GOB, indexed8 | `3bfccae1a2f406a8193cba734d2ac94c8c92aec7d5abf8c67471a3eb9aff3170` |
+| NPC GOB, rgb565 | `c8df761e761c185fb1f86611c9d3c60baf92e492f31423179db137377980081f` |
 | OpenJKDF2 agent binary, Linux x64, 2b0a1f4 | `993b020232de0bcc3d025d53df8b4f069c3aa05dec6f7d47188e636f1395dc05` |
 | OpenJKDF2 source archive with submodules | `03fdc4182ba523151d9d2d5622b442cf340bf6bb61570787698581b2872f6cb2` |
