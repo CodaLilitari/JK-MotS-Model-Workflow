@@ -55,6 +55,42 @@ Blender-Sith (proposed on fork branch `red/companion-models-20261130`): `sith.mo
 `stretchFaces`, `bandLimits`, `bandPolygon`, `bandStretch`, `telescopeReach`, `triangleGrid`, `groupCells`,
 `fitRigid`, `restFrame`, `pyrFromMatrix`, `halfFrameDrift` and `allocateBands`.
 
+### Weighted (soft-skinned) sources
+
+The dominant-bone rule finds the stretch triangles, but not every triangle that moves. With weights, a triangle whose
+three corners share one dominant bone can still be pulled by the others.
+
+- **Find them:** ride every triangle on its dominant bone and measure each corner against the source at every frame;
+  band the ones past your tolerance (0.001 JKU on the SWGOH Droideka) with the stretch triangles.
+- **Band by weight share:** cut by each corner's share of the triangle's two strongest bones,
+  `w[A] / (w[A] + w[B])`, interpolated over the triangle (`weightShares`, `weightBandPolygon`). Hard corners give
+  0 and 1, which is the band rule above.
+- **Cap the bands per pair** (`allocateBands(..., maxBands=6)`). A pair that does not improve with more bands, such as
+  a sliding piston, otherwise takes the whole budget.
+
+### Clean Euler tracks and mesh limits
+
+- **Euler-safe frames:** choose each node's rest rotation among the 24 axis turns of the mean-centred frame: the one
+  whose KEY pitch stays smallest over every frame (`eulerSafeRotation`). Choose parents first. A rolling part then
+  turns in yaw or roll, which JK interpolates through any angle. Pitch folds at +-90 degrees.
+- **Mesh limits:** a mesh holds at most 512 vertices and 512 faces (`rdModel3_Load`). Split a bigger part along its
+  main axis (`chunkTriangles`) and carry the rest on overflow nodes: children of the part's node with the same frame
+  and an identity track. They count against the 64 nodes.
+
+### Clips from Unity bundles
+
+Galaxy of Heroes ships each character's clips inside its prefab bundle; an extraction that skips clips does not
+mean there are none. `sith.key.unityClip` reads Mecanim clips (streamed cubic segments, dense rows, constants,
+CRC-32 path bindings). Before trusting a clip:
+
+- the bindings' curve count must equal the clip's;
+- most constant positions must equal the rest pose;
+- loops must close.
+
+Galaxy of Heroes binds below the Animator's `Scaler` child, not the Animator itself. Cut transitions out of longer
+actions (the Droideka's deploy and undeploy sit inside its special attack) and take out their horizontal travel so they
+play in place.
+
 ## Companion models
 
 Split the nodes between a body and one or more companions. Each companion carries copies of the shared
@@ -149,5 +185,15 @@ original executable before claiming it.
 Plain triangles stayed exact throughout. In 75 OpenJKDF2 runs in both MAT editions the companion stayed on the
 body; thin stripes remained where the source stretches the neck panel 4.3 times. As an NPC against Kyle in
 JK1MP `m2.jkl`, both editions, every droid went through every state and the companion stayed at 0.000000 JKU
-from the body with identical look vectors in all 268 traced samples. Details and hashes:
+from the body with identical look vectors in all 268 traced samples.
+
+The Galaxy of Heroes Droideka is soft-skinned: 41 bones, 309 soft vertices, 188 stretch triangles. 310 more
+triangles left the source by up to 0.020 JKU on their dominant bones. Banded by weight share, it used 60 blend nodes
+and 4 overflow nodes (106 nodes: body 64, companion 58):
+
+- worst corner 0.0105 JKU over 297 frames of seven actions (0.0031 in idle);
+- largest KEY pitch 53.2 degrees.
+
+As an NPC with the FoC COG renamed (stand height 0.075 for size 0.07), it went through every state against Kyle in
+both editions in OpenJKDF2, with the companion at 0.000000 JKU in all 268 traced samples. Details and hashes:
 [Droideka case](https://github.com/CodaLilitari/JK-MotS-Model-Workflow/blob/main/docs/research/2026-11-30-droideka-companion-model.md).

@@ -85,6 +85,49 @@ identical look vectors in all 268 samples. Kyle's shields fell from 100 to 15 an
 The models were raised to stand on the floor (insert offset and root at 0.085); every posed vertex moved by
 exactly that (worst 3e-9 JKU over 952 posed frames per edition). Retail JK.EXE was not run.
 
+## The Galaxy of Heroes Droideka
+
+### Source
+
+`char_droideka_pre` from SWGOH (Unity 6000.3): Coda's corrected-weight extraction of the mesh (6,386 triangles, 41
+bones, 309 soft vertices). The bundle holds eight clips; the extraction skips clips by design, and Red's reader
+(`sith.key.unityClip`) decoded them. Its checks pass on all eight:
+
+- curve counts equal the bindings';
+- streamed segments meet within 1.3e-7;
+- 40 to 42 of 41 to 45 constant positions per clip equal the rest pose;
+- the idle and roll cycles close.
+
+Three pistons snap half a turn between two dense rows; JK interpolates that turn over one frame.
+
+### Actions
+
+Roll, hit, idle, fire, deploy and undeploy, plus death. Deploy is cut from `special2_returning` (frames 40-80) and
+undeploy from `special2_attacking` (frames 12-31), with their horizontal travel removed.
+
+### Model
+
+0.11197221075913 JKU per metre; about 0.19 JKU tall deployed.
+
+| Version | Worst corner, JKU |
+| --- | ---: |
+| Stretch triangles banded only (30 blend nodes) | 0.0200 |
+| Softly weighted triangles banded too (60 blend nodes, 4 overflow nodes; body 64 + companion 58 nodes) | 0.0105 (idle 0.0031) |
+
+The largest KEY pitch was 53.2 degrees, with rest frames chosen among 24 axis turns.
+
+### NPC and results
+
+`actor_eddka.cog` with the new names and the wrist-tip gun offsets; size 0.07, stand height 0.075. Six runs in
+OpenJKDF2 2b0a1f4 (rebuilt from the same source archive; binary SHA-256 `725ac56a...`):
+
+- both editions, cameras A and C, plus a traced run of each;
+- the full cycle in both traced runs, both droids killed;
+- Kyle's shields went from 100 to 0;
+- the companion stayed at 0.000000 JKU with look dot 1.000000 in all 268 traced samples.
+
+Retail JK.EXE was not run.
+
 ## Fingerprints
 
 | Resource | SHA-256 |
@@ -95,3 +138,5 @@ exactly that (worst 3e-9 JKU over 952 posed frames per edition). Retail JK.EXE w
 | NPC GOB, rgb565 | `c8df761e761c185fb1f86611c9d3c60baf92e492f31423179db137377980081f` |
 | OpenJKDF2 agent binary, Linux x64, 2b0a1f4 | `993b020232de0bcc3d025d53df8b4f069c3aa05dec6f7d47188e636f1395dc05` |
 | OpenJKDF2 source archive with submodules | `03fdc4182ba523151d9d2d5622b442cf340bf6bb61570787698581b2872f6cb2` |
+| SWGOH NPC GOB, indexed8 | `8d59c4b2d5fcdac2b3034c4703d13ad2e0e60bcd5c8d1634cef0c9c34a5aeaa1` |
+| SWGOH NPC GOB, rgb565 | `e6a0ce73a9911e70c7def28cbb75915e08f177ee6cec7a7207fb748c22049494` |
