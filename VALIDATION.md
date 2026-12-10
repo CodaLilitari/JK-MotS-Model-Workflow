@@ -1,4 +1,8 @@
-# Release validation — 1.8.3
+# Release validation — 1.9.0
+
+The motion-set runner invokes the selected fork on each named job. A successful full run requires explicit limits for every case. Missing tools or invalid jobs produce an error. See the [review method](skills/jk-mots-model-workflow/references/motion-review.md) for the standalone checks.
+
+A synthetic two-joint model and native KEY pair exercised the complete runner and motion CLI. The original transition passed. A 90-degree one-entry jump failed its 10-degree limit and reported the joint. A manifest case without limits exited with a setup error.
 
 ## Workflow 1.8.3, November 26, 2026
 

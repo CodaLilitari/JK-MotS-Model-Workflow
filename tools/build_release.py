@@ -9,10 +9,10 @@ import stat
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.8.3"
-RESEARCH_REVISION = 2026112603
-# The complete entrypoint routes users to the 1.3.0 audit tools.
-RESEARCH_REQUIRES_SKILL_VERSION = "1.8.0"
+VERSION = "1.9.0"
+RESEARCH_REVISION = 2026121001
+# The motion review calls check_motion_set.py from the full skill.
+RESEARCH_REQUIRES_SKILL_VERSION = "1.9.0"
 
 
 def selected_files(root):

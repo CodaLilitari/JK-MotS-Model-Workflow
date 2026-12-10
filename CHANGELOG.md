@@ -1,5 +1,10 @@
 # Changes
 
+## 1.9.0 — 2026-12-10
+
+- Add a multi-model animation check, per-project thresholds and coverage reporting for held props and stance changes. Credit Red’s paired body and transition checks.
+- Include the earlier original-game short-model standing and crouch findings in the installable skill. Research revision 2026121001 requires the 1.9.0 full workflow for its new local command.
+
 ## 1.8.3 — 2026-11-26
 
 - Follow a facial part or limb by name across packed player rigs and check contact through its actual fidgets. Document the distinct retail, preview, stock cosmetic and SBX animation contracts.

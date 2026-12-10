@@ -94,3 +94,9 @@ tests/test_release.py
 tests/test_research_updates.py
 tools/build_release.py
 skills/jk-mots-model-workflow/references/rigid-joint-and-face-diagnostics.md
+
+skills/jk-mots-model-workflow/references/ghost-node-player-skins-retail-observations.md
+skills/jk-mots-model-workflow/references/motion-review.md
+skills/jk-mots-model-workflow/scripts/check_motion_set.py
+tests/test_motion_set.py
+.gitattributes

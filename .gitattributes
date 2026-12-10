@@ -1,0 +1,27 @@
+# Package and research hashes use the same source bytes on every OS.
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.c text eol=lf
+*.cpp text eol=lf
+*.txt text eol=lf
+*.yaml text eol=lf
+LICENSE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preserve historical release bytes for existing installations and research feeds.
+VALIDATION.md -text
+skills/jk-mots-model-workflow/references/community-discord-research.md -text
+skills/jk-mots-model-workflow/references/evidence/blender-sith-packaged-fork-2026-09-30.json -text
+skills/jk-mots-model-workflow/references/evidence/blender-sith-probe-2026-09-30.json -text
+skills/jk-mots-model-workflow/references/evidence/community-discord-sources.json -text
+skills/jk-mots-model-workflow/references/evidence/community-modeling-sources.json -text
+skills/jk-mots-model-workflow/references/evidence/community-surface-sources.json -text
+skills/jk-mots-model-workflow/references/evidence/mortal-kombat-sources.json -text
+skills/jk-mots-model-workflow/references/evidence/source-archive-index.json -text
+skills/jk-mots-model-workflow/references/evidence/tdir-beta-sources.json -text
+skills/jk-mots-model-workflow/references/mortal-kombat-research.md -text
+skills/jk-mots-model-workflow/references/player-idle-slot-collisions.md -text
+skills/jk-mots-model-workflow/references/source-archive.md -text
+skills/jk-mots-model-workflow/references/tdir-beta-research.md -text

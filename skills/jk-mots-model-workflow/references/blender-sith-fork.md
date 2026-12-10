@@ -482,3 +482,7 @@ The original installable extension ZIP was extracted and independently passed th
 - Modifier evaluation, retail rendering, animation blending, multiplayer interoperability and material resolution remain independent checks. Follow [runtime and packaging](runtime-and-packaging.md) and [compatibility](compatibility.md).
 
 See [Blender export and baking methods](blender-export-and-baking.md) for prepared duplicates, native atlases, analytical chrome baking and high-to-low alternatives. The fork is the default native import route; export and preservation methods still depend on the task.
+
+## Layered motion checks
+
+The motion-authoring source adds read-only body and crossfade jobs plus three KEY authoring operations. Check the CLI in the installed source before use. The modeling workflow includes a [multi-character check and handoff](motion-review.md).

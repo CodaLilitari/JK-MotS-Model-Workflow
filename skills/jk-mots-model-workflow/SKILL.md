@@ -9,6 +9,8 @@ Help the user choose a method, then build the model. Offer a few useful alternat
 
 On first use in a task, run `python scripts/research_updates.py` once to check the portfolio for newer research, unless offline work is requested or network access is unavailable. Continue with the bundled references if the check fails. Offer compatible updates when available; `--apply` preserves local edits and updates research only. See [updates-and-reporting.md](references/updates-and-reporting.md).
 
+For a held prop that clips a limb, a planted stance that sinks, or a joint that spins through a transition, use the [layered motion review and multi-model check](references/motion-review.md). Run the original failing pose and verify the candidate from the packaged files.
+
 ## Pick the route
 
 Infer the character, available source assets, desired appearance, and target game from the request and project. If a consequential choice is missing, ask briefly while preparing independent work. Keep an existing successful model and improve its weakest part instead of automatically regenerating it.
