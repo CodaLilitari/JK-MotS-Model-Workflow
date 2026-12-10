@@ -485,4 +485,4 @@ See [Blender export and baking methods](blender-export-and-baking.md) for prepar
 
 ## Layered motion checks
 
-The motion-authoring source adds read-only body and crossfade jobs plus three KEY authoring operations. Check the CLI in the installed source before use. The modeling workflow includes a [multi-character check and handoff](motion-review.md).
+The motion-authoring source adds read-only body and crossfade jobs plus three KEY authoring operations. Check the CLI in the installed source before use. For character, first-person hand and attached-prop work, use the [single-case review](motion-review.md#start-with-one-playable-case) to connect the native KEY preview with the input and camera that play it. The same guide covers multi-character checks and the handoff.

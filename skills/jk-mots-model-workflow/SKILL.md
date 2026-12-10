@@ -9,7 +9,7 @@ Help the user choose a method, then build the model. Offer a few useful alternat
 
 On first use in a task, run `python scripts/research_updates.py` once to check the portfolio for newer research, unless offline work is requested or network access is unavailable. Continue with the bundled references if the check fails. Offer compatible updates when available; `--apply` preserves local edits and updates research only. See [updates-and-reporting.md](references/updates-and-reporting.md).
 
-For a held prop that clips a limb, a planted stance that sinks, or a joint that spins through a transition, use the [layered motion review and multi-model check](references/motion-review.md). Run the original failing pose and verify the candidate from the packaged files.
+For character or held-prop animation, start with [one move on one character](references/motion-review.md#start-with-one-playable-case). Follow its input and camera to the selected resources, check the exported motion in Blender-Sith, then trigger that case in the target game before expanding to other characters, moves and editions.
 
 ## Pick the route
 
