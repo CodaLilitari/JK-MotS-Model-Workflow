@@ -73,9 +73,10 @@ three corners share one dominant bone can still be pulled by the others.
 - **Euler-safe frames:** choose each node's rest rotation among the 24 axis turns of the mean-centred frame: the one
   whose KEY pitch stays smallest over every frame (`eulerSafeRotation`). Choose parents first. A rolling part then
   turns in yaw or roll, which JK interpolates through any angle. Pitch folds at +-90 degrees.
-- **Mesh limits:** a mesh holds at most 512 vertices and 512 faces (`rdModel3_Load`). Split a bigger part along its
-  main axis (`chunkTriangles`) and carry the rest on overflow nodes: children of the part's node with the same frame
-  and an identity track. They count against the 64 nodes.
+- **Mesh limits:** a mesh holds at most 512 vertices, 768 texture vertices and 512 faces (`rdModel3_Load`). Split a
+  bigger part along its main axis (`chunkTriangles`; pass `textureKeys` so that texture vertices are counted too) and
+  carry the rest on overflow nodes: children of the part's node with the same frame and an identity track. They count
+  against the 64 nodes. Run the fork's budget audit on the finished part either way.
 
 ### Clips from Unity bundles
 
