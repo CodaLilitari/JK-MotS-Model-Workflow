@@ -1,0 +1,105 @@
+# A limb that looks detached in a far bend: open ends at the seams
+
+Use this when a converted character's lower leg, forearm or head seems to come loose when a joint
+bends far, although the pieces stay seated on each other. The method and its measurements come from
+Coda's and Red's work on 69 Battlefront II and Empire at War players in December 2026. The candidate
+files were private review artifacts; this reference shares the method, not the models.
+
+## Tell an open end from a gap
+
+| What you see | Cause | Route |
+| --- | --- | --- |
+| The pieces drift apart in some KEYs and sit right in others | A KEY moves a node off its seat | Seat offsets and reseating in the [fork guide](blender-sith-fork.md) |
+| A piece of the wrong part stays behind when a limb moves | The cut left surface in the wrong piece | Cut lint, in the same guide |
+| The joint is seated, and in a far bend you look through the limb's end at the room | The pieces end in open rims, and the engine does not draw the inside of a piece | Close the seams, below |
+
+A rigid piece cut where the source skin crossed a joint ends in a ring of open edges. Its neighbour
+begins with the same ring. Standing still the two rings lie on each other. In a far bend they part,
+and a look into either open end passes through faces seen from behind, which the engine skips. The
+fork's joint-gap audit counts every polygon as cover, whichever way it faces, so it can miss this;
+its own limits say so. Find it with a view that culls back faces:
+
+1. Pose the model with the walk, the crouch and a jump, front and rear, every second frame.
+2. Draw it with back faces culled against a flat background.
+3. Count connected regions. Coda's measure: a body comes apart when a region of 150 pixels or more,
+   other than the largest, is on screen at 360 by 450.
+
+Keep the parent's numbers. The same sweep on the candidate is the comparison.
+
+## Close the seams
+
+Coda's way of finding where: weld the open boundary edges of every piece in the rest pose. Edges
+that two pieces both have are a seam between them. Three shared edges or more make a seam. This
+found the Sullustans' right hip, which matching whole rings between a parent and its child had
+missed.
+
+Then each piece gets its own closure on its own side of the seam:
+
+- A run of seam edges that goes all the way round is closed whole. Edges that do not go all the way
+  round get the same closure without its last face.
+- The closure is a fan from the rim to one new vertex. Its base is the rim's own vertices, so the
+  rim shows no crack. It wears the texture of the face on each rim edge, folded back over the edge.
+- Start 0.12 rim radii toward the neighbour. If that shows in the rest pose, go flat, then recess
+  the closure into its own piece as a socket.
+- Pieces that never move against each other in any KEY the model will play are not a joint. Leave
+  their seam alone. Check against every KEY: the character's own and the stock ones it inherits.
+- A closure that would take its mesh past 512 vertices, 512 faces or 768 texture vertices is left
+  open and named. Close a piece's longest runs first.
+
+In Blender-Sith this is `sith.model.seamClosures.closeSeams(model, keys)`, with
+`python -m sith.model.seamClosures body.3do out.3do --keys KEY_FOLDER` from a shell. It is on the
+branch `red/companion-models-20261214` and in no release yet: check the selected checkout before
+relying on it, as for any fork tool. The fork's `docs/seam-closures.md` has the parameters, the
+report and the limits.
+
+## What the rest pose must still look like
+
+A closure belongs under the skin while the character stands. Compare the rest pose before and after
+from at least a dozen sides. The tool lets a closure cover two pixels of body over twelve views at
+240 by 300 and records how many each one used. Pixels where the parent showed the room are what a
+closure is for and do not count.
+
+Expect a few closures per cohort to settle one step apart when the same model is posed with
+different rounding: a closure that covers two or three pixels sits on the threshold.
+
+A closure wears its neighbour face's texture. Where that face is dark, the closed hole reads as a
+dark patch. The hole is closed; the patch is a texture decision for whoever owns the surface.
+
+## What this does not fix
+
+- **The notch.** The closures close each piece's end. On the outside of a far bend the two closed
+  ends still stand apart, with surface on both sides of the gap instead of the room. Filling it takes
+  overlap between the pieces or a joint piece of its own.
+- **A robe cut across the legs.** The Jawa still came apart after closing: 404 pixels in four crouch
+  frames, down from 9,373 in thirteen.
+- **Two shells.** A boot under a trouser leg, a sleeve over a forearm: the two openings share no
+  edge, so there is no seam to find. Red's earlier open-end caps help on some of these (one of 21
+  Empire at War bodies needed one more cap at a knee after the seams were closed).
+- **A full mesh.** Split the piece onto an overflow node first; see
+  [companion models and stretch bands](companion-models-and-stretch-bands.md).
+- **A mounted rider, a joint inside one mesh.** Different problems.
+
+## Measured
+
+Red, December 14, 2026, fans of one row at 0.12 radii, Kyle's 91 KEYs and each player's own.
+
+| Cohort | Bodies | Came apart before | Whole after | Closures made | Left open | Faces added |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Battlefront II players | 48 | 31 | 29 of the 31 | 1,466 | 219 | 15,572 |
+| Empire at War players the earlier ring caps had not made whole | 21 | 21 | 13, and one more with an open-end cap | 650 | 190 | 6,103 |
+
+Left open, Battlefront II: 112 runs under three edges, 52 that would have shown in the rest pose, 55
+at a mesh limit. Empire at War: 75, 57 and 58. The largest mesh afterwards had 512 faces. No room
+pixel opened on any body. In OpenJKDF2 all 140 runs loaded and drew, both editions of every
+candidate beside its parent. Retail was not run.
+
+The fork's joint-gap audit on walk, crouch and jump went from 11,094 daylight findings to 661 on the
+first cohort and from 5,390 to 1,526 on the second, with no body worse. Read that as the gap between
+the pieces getting cover near the joint; the open ends themselves are what the culled sweep counts.
+
+## Hand it over as a candidate
+
+Change the body 3DO and nothing else. Keep the parent package, name the candidate after it, and put
+a receipt beside it: the parent's hash, every seam, every closure with its height and its rest-pose
+pixels, every closure left open with the reason. Whoever owns acceptance compares the parent and
+the candidate in the game, in each edition.
