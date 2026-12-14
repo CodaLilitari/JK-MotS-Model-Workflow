@@ -42,12 +42,24 @@ Then each piece gets its own closure on its own side of the seam:
 - Start 0.12 rim radii toward the neighbour. If that shows in the rest pose, go flat, then recess
   the closure into its own piece as a socket.
 - Pieces that never move against each other in any KEY the model will play are not a joint. Leave
-  their seam alone. Check against every KEY: the character's own and the stock ones it inherits.
-- A closure that would take its mesh past 512 vertices, 512 faces or 768 texture vertices is left
-  open and named. Close a piece's longest runs first.
+  their seam alone.
+- A closure that would take its mesh past 512 vertices, 512 faces or 768 texture vertices goes to a
+  piece that rides with the full one and has room, such as the overflow piece of a full torso. That
+  piece gets its own copy of the rim. No node is added and no KEY changes. With no such piece the
+  closure is left open and named. Close a piece's longest runs first.
+
+**Judge movement by the KEYs the model's puppet plays, and by no others.** For a player that is
+`ky.pup`, 62 KEYs, whatever the model. A KEY made for another skeleton has tracks at node numbers
+that mean something else on your model. Red's first run read every stock KEY, 504 names. The
+foreign ones have tracks at node 19 and up, where these players carry the overflow pieces of a full
+torso, neck or head, so the tool took the seam between a full piece and its own overflow piece for a
+joint. On 16 of 69 bodies it made 177 closures on seams that never open, and they used up room that
+real joints then went without. A package that carries converted copies of foreign KEYs has the same
+trap in its own folder: read the puppet, not the folder.
 
 In Blender-Sith this is `sith.model.seamClosures.closeSeams(model, keys)`, with
-`python -m sith.model.seamClosures body.3do out.3do --keys KEY_FOLDER` from a shell. It is on the
+`python -m sith.model.seamClosures body.3do out.3do --keys KEY_FOLDER --puppet PUP_FILE` from a
+shell; `--puppet` reads only the KEYs the PUP lists. It is on the
 branch `red/companion-models-20261214` and in no release yet: check the selected checkout before
 relying on it, as for any fork tool. The fork's `docs/seam-closures.md` has the parameters, the
 report and the limits.
@@ -75,13 +87,14 @@ dark patch. The hole is closed; the patch is a texture decision for whoever owns
 - **Two shells.** A boot under a trouser leg, a sleeve over a forearm: the two openings share no
   edge, so there is no seam to find. Red's earlier open-end caps help on some of these (one of 21
   Empire at War bodies needed one more cap at a knee after the seams were closed).
-- **A full mesh.** Split the piece onto an overflow node first; see
-  [companion models and stretch bands](companion-models-and-stretch-bands.md).
+- **A full mesh with nothing riding on it.** Split the piece onto an overflow node first; see
+  [companion models and stretch bands](companion-models-and-stretch-bands.md). A new node changes
+  the joint count every KEY of the package must allow, so it is a package change, not a body edit.
 - **A mounted rider, a joint inside one mesh.** Different problems.
 
 ## Measured
 
-Red, December 14, 2026, fans of one row at 0.12 radii, Kyle's 91 KEYs and each player's own.
+Red, December 14, 2026, fans of one row at 0.12 radii. First run, reading every stock KEY:
 
 | Cohort | Bodies | Came apart before | Whole after | Closures made | Left open | Faces added |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -92,6 +105,17 @@ Left open, Battlefront II: 112 runs under three edges, 52 that would have shown 
 at a mesh limit. Empire at War: 75, 57 and 58. The largest mesh afterwards had 512 faces. No room
 pixel opened on any body. In OpenJKDF2 all 140 runs loaded and drew, both editions of every
 candidate beside its parent. Retail was not run.
+
+Of the 113 left at a mesh limit, 77 were on seams that never open and 36 on joints. The 16 bodies
+with overflow pieces were then closed again from their parents with the puppet's KEYs and carried
+closures: 492 closures (20 carried) where the first run made 652, 5,361 faces where it added 5,788,
+and 6 left at a mesh limit, all on one full torso with nothing riding on it. The sweep gave each
+the same verdict as before. Room closed in the walk rose by half on two bodies whose neck ring was
+now closed and by 11% on one whose waist was. All 32 OpenJKDF2 runs loaded and drew.
+
+One body stayed flagged after its waist and neck were closed, at the same 153 pixels. The picture
+showed a sliver of calf at a knee stud, there in the parent too. Look at the frame before you name
+a cause.
 
 The fork's joint-gap audit on walk, crouch and jump went from 11,094 daylight findings to 661 on the
 first cohort and from 5,390 to 1,526 on the second, with no body worse. Read that as the gap between
