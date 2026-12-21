@@ -9,7 +9,19 @@ Help the user choose a method, then build the model. Offer a few useful alternat
 
 On first use in a task, run `python scripts/research_updates.py` once to check the portfolio for newer research, unless offline work is requested or network access is unavailable. Continue with the bundled references if the check fails. Offer compatible updates when available; `--apply` preserves local edits and updates research only. See [updates-and-reporting.md](references/updates-and-reporting.md).
 
+For a photoreal character or an optional head donor, use [separate body views and a registered portrait](references/portrait-multiview.md). Check anatomical sides and hand clearance before building the mesh. Keep the headshot out of the body inputs.
+
+For a photoreal face, helmet or costume retexture, use the [Sith Assassin portrait and material bake](references/portrait-and-material-bake.md). Fit the features, mask each visible surface and check how much source detail survives the exported 3DO and MATs. Choose the UV scale and mip layout for the target renderer.
+
+For a targeted gameplay defect, use the [runtime check](references/motion-review.md#verify-the-live-route) with the companion `openjkdf2-runtime` skill.
+
 For character or held-prop animation, start with [one move on one character](references/motion-review.md#start-with-one-playable-case). Follow its input and camera to the selected resources, check the exported motion in Blender-Sith, then trigger that case in the target game before expanding to other characters, moves and editions.
+
+## Reuse supplied source material
+
+Before requesting files, check the current task's attachments, the user's named project inputs and any source records from the approved build. Verify an existing upload by its archive hash and member names when available. Reuse it across the requested variants and games. Keep a short record of the source filename, digest, member-to-resource mapping and build hashes with the project. Distinguish local access, an uploaded source and permission to distribute. Ask once for only the missing inputs when needed.
+
+For an embedded voice, use the selected recordings directly when compatible. Reopen each GOB or GOO and compare the WAV bytes with the supplied members. Verify each skin's sound class, taunt table and static sound slots. Test playback with loose overrides absent. Keep reference-only and linked builds opt-in when the user requests embedding.
 
 ## Pick the route
 
@@ -57,6 +69,12 @@ For **Blender-Sith 1.3.0**, use the [model and animation audits](references/blen
 7. **Review the result in its target.** Inspect the source, exported model, texture mapping, and relevant movement/weapon cases. Choose native Windows, WSL/Wine virtual-display retail, or OpenJKDF2/OpenMotS harness checks from [testing-methods.md](references/testing-methods.md). For connected multiplayer claims use actual separate clients. Record the exact version tested and the remaining limitations; offer a useful partial result when the requested runtime is unavailable.
 
 The sequence is adaptable: an existing skin with a texture change does not need a new generation pipeline. A source-only modeling request does not require game deployment. Retain the user's requested scope and existing authorization.
+
+## SBX SE build storage
+
+For each target and required edition, keep one current full build and one verified rollback. Keep intermediate character revisions as editable sources, changed resources and a manifest with the base archive hash and rebuild instructions. Use the verified delivery as the full copy when possible. Record the keeper path, ZIP member if applicable and SHA-256 before retiring a duplicate. Check live consumers and leave a tested recovery path for any archived rebuilds.
+
+Reuse a clean test runtime with separate writable state per run. Keep shared files immutable and split hard links before edits. Retain final footage, settings and useful evidence. Release scratch frames only after verifying the retained render decodes and covers the needed take. Keep unique captures and failed cases that still matter for diagnosis. For existing files, stay within the user's cleanup authorization.
 
 ## Use help where it changes the result
 

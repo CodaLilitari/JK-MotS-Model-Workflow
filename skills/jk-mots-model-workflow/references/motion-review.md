@@ -2,6 +2,15 @@
 
 Use this when an exported limb crosses the chest, a prop enters the opposite arm, or a wrist spins between otherwise good poses. Red developed the whole-body and transition checks while comparing the same animation on different player rigs. One repair moved a held prop out of the chest and into the opposite forearm. Test the surrounding body and the transition again after every repair.
 
+## Verify the live route
+
+For a reported grip, idle or attack issue, identify one game, build, package hash, character, stance, camera and input. A working pose in the editor can still route to a different track in play.
+
+1. Inspect the mounted archive with RED `sed_archive`. Give Blender-Sith `inspect_motion_routes` the archive path and exact COG member where supported. Keep the body KEY, first-person KEY and adapter names as candidate routes. A RED `sed_cog_run` result describes its simulation.
+2. Use the `openjkdf2-runtime` skill to confirm the input, effective model and actual tracks or COG events in the target build. If an expected field is absent, report that gap. For a private mod use local GNS (`transport` set to `gns` where supported). Keep live relay access off. Record the kit source revision, engine commit and binary hash, then match the mod archive hash and loaded map on both seats. For a pair compare each player's own state. Save the logs before stopping it.
+3. For a confirmed pose problem inspect the selected KEY with RED `sed_key_inspect`, then inspect the affected interval with Blender-Sith `audit_motion` and both hands against the solid prop in profile. Check the audit verdict separately from job success. Use `audit_track_slots` for evidence of an incompatible channel assignment. Keep the body, camera and equipped model matched to the failing case.
+4. Check the same exported move at normal speed through the player camera. A correct input, selected track and outcome justify a bounded non-reproduction report. Broaden the check for shared assets or release coverage when warranted.
+
 ## Start with one playable case
 
 Write down what the player should see at preparation, action and recovery. Use a time-coded performance reference and the ordinary player camera for this move. Mark when each palm should touch the prop, separate and return. For distinct character proportions, try a character-specific attachment or pose while preserving the source body shape. A move name alone gives little direction to an animator.

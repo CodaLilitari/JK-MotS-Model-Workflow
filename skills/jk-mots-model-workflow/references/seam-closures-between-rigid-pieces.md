@@ -48,14 +48,15 @@ Then each piece gets its own closure on its own side of the seam:
   piece gets its own copy of the rim. No node is added and no KEY changes. With no such piece the
   closure is left open and named. Close a piece's longest runs first.
 
-**Judge movement by the KEYs the model's puppet plays, and by no others.** For a player that is
-`ky.pup`, 62 KEYs, whatever the model. A KEY made for another skeleton has tracks at node numbers
+**Check the KEYs the character actually plays.** The stock player set in this study used
+`ky.pup` and 62 KEYs. For a mod, trace the active puppet and check for scripted stance,
+weapon and gesture overrides. A KEY made for another skeleton has tracks at node numbers
 that mean something else on your model. Red's first run read every stock KEY, 504 names. The
 foreign ones have tracks at node 19 and up, where these players carry the overflow pieces of a full
 torso, neck or head, so the tool took the seam between a full piece and its own overflow piece for a
 joint. On 16 of 69 bodies it made 177 closures on seams that never open, and they used up room that
 real joints then went without. A package that carries converted copies of foreign KEYs has the same
-trap in its own folder: read the puppet, not the folder.
+trap in its own folder. Verify the list against the active animation routes.
 
 In Blender-Sith this is `sith.model.seamClosures.closeSeams(model, keys)`, with
 `python -m sith.model.seamClosures body.3do out.3do --keys KEY_FOLDER --puppet PUP_FILE` from a
@@ -65,6 +66,21 @@ closed model into the job directory. It is on the
 branch `red/companion-models-20261221` and in no release yet: check the selected checkout before
 relying on it, as for any fork tool. The fork's `docs/seam-closures.md` has the parameters, the
 report and the limits.
+
+## Check the exported joint in motion
+
+1. Preserve the source. Write a separate 3DO. For `close_seams` give a `key_dir` and select
+   either `pup_path` or a verified list of `keys`. Use the list when the active moves include
+   extra scripted tracks. A nonempty `puppet_keys_not_found` means the motion check is
+   incomplete. Resolve the missing tracks or document which moves remain untested.
+2. Reopen the output. Check `closures_left_open`, the added faces and `read_back` against the
+   selected edition. Inspect the per-rim report for skipped edges or empty additions. A
+   `closed` status describes generated geometry. It cannot certify that the joint looks right.
+3. If a second piece carries a closure, compare the two rims at every authored frame, including
+   the last. Inspect intermediate poses during the largest bends. A short sample can miss a
+   carrier moving late in a clip. For a wrist, check the solid handle and both hands in profile.
+4. Repeat the [same move through the player camera](motion-review.md#verify-the-live-route)
+   at normal speed with the exported model. Keep JK and MotS observations separate.
 
 ## What the rest pose must still look like
 

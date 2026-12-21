@@ -51,9 +51,13 @@ The source citations are in the Blender-Sith module docstrings named below and i
    angles then stay small and away from pitch +-90, and JK's linear interpolation of pitch/yaw/roll between
    entries stays close to the true rotation.
 
-Blender-Sith (proposed on fork branch `red/companion-models-20261130`): `sith.model.stretchBands` has
+In the Blender-Sith `red/companion-models-20261221` proposal, `sith.model.stretchBands` provides
 `stretchFaces`, `bandLimits`, `bandPolygon`, `bandStretch`, `telescopeReach`, `triangleGrid`, `groupCells`,
 `fitRigid`, `restFrame`, `pyrFromMatrix`, `halfFrameDrift` and `allocateBands`.
+
+Measure stretch along both edges that join different bones. Preserve the source winding when
+cutting the bands. For adjacent bands without deliberate overlap, assign faces with constant
+weight on a shared boundary to just one band. Check a moving frame for slits or doubled surfaces.
 
 ### Weighted (soft-skinned) sources
 
@@ -110,8 +114,9 @@ KEYs only; a companion would raise them again. For an enemy driven by an AI clas
 Blender-Sith: `sith.model.companionModel` has `splitCompanions`, `companionPup`, `companionTemplate` and
 `companionCog`; `sith.audit.hierarchylinks.auditHierarchyLinks` checks the child/sibling links the engine walks
 (MCP tool `audit_hierarchy_links` on branch `red/companion-models-20261221`).
-The fork's [companion-model guide](https://github.com/CodaLilitari/blender-sith/blob/red/companion-models-20261130/docs/companion-models.md)
-shows the calls.
+For examples, see `docs/companion-models.md` in the matching Blender-Sith checkout.
+Check each exported hierarchy for a single root at index 0 and valid stored links, including
+leaf and terminal entries. Verify each puppet and both KEYs in motion after splitting the model.
 
 ## As an NPC
 

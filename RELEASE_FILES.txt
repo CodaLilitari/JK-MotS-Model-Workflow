@@ -71,6 +71,8 @@ skills/jk-mots-model-workflow/references/local-generation-automation.md
 skills/jk-mots-model-workflow/references/methods-and-options.md
 skills/jk-mots-model-workflow/references/mortal-kombat-research.md
 skills/jk-mots-model-workflow/references/partial-generation.md
+skills/jk-mots-model-workflow/references/portrait-multiview.md
+skills/jk-mots-model-workflow/references/portrait-and-material-bake.md
 skills/jk-mots-model-workflow/references/research-index.md
 skills/jk-mots-model-workflow/references/same-name-material-editions.md
 skills/jk-mots-model-workflow/references/evidence/same-name-material-editions.json
@@ -83,6 +85,7 @@ skills/jk-mots-model-workflow/references/testing-methods.md
 skills/jk-mots-model-workflow/references/textures-and-imagegen.md
 skills/jk-mots-model-workflow/references/tripo-to-jk.md
 skills/jk-mots-model-workflow/references/updates-and-reporting.md
+skills/jk-mots-model-workflow/scripts/check_multiview.py
 skills/jk-mots-model-workflow/scripts/comfy_bridge.py
 skills/jk-mots-model-workflow/scripts/inspect_contract.py
 skills/jk-mots-model-workflow/scripts/prepare_finding.py
