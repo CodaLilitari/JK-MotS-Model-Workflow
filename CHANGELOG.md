@@ -1,5 +1,11 @@
 # Changes
 
+## 1.10.0 — 2026-12-21
+
+- Include Red's companion rigs, stretch bands, hierarchy checks and seam closure workflow. Keep the original rig available while testing a copy against the relevant KEYs.
+- Add multi-view portrait checks and UV, albedo and RGB565 material guidance. Use the Blender-Sith 1.4.0 companion for programmatic checks.
+- Install the full package for the new `check_multiview.py` script and the baseline for research revision 2026122101. The research feed alone cannot install scripts.
+
 ## 1.9.0 — 2026-12-10
 
 - Add a multi-model animation check, per-project thresholds and coverage reporting for held props and stance changes. Credit Red’s paired body and transition checks.

@@ -1,4 +1,15 @@
-# Release validation — 1.9.0
+# Release validation — 1.10.0
+
+On Windows, the workflow suite ran 48 tests and the installation resolver ran 21. Both finished without errors or failures. Each skipped one symlink test on this host. To reproduce from the repository root, use Python with Pillow installed.
+
+```sh
+python -m unittest discover -s tests -v
+python -m unittest discover -s skills/jk-mots-model-workflow/scripts -p test_resolve_install.py -v
+```
+
+The [Blender-Sith release](https://github.com/CodaLilitari/blender-sith/releases/tag/v1.4.0-coda.1) carries separate validation for its extension and companion. Check the fitted portrait and the moving joints in your game before replacing an existing asset.
+
+## Workflow 1.9.0
 
 The motion-set runner invokes the selected fork on each named job. A successful full run requires explicit limits for every case. Missing tools or invalid jobs produce an error. See the [review method](skills/jk-mots-model-workflow/references/motion-review.md) for the standalone checks.
 

@@ -9,10 +9,10 @@ import stat
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.9.0"
-RESEARCH_REVISION = 2026121001
-# The motion review calls check_motion_set.py from the full skill.
-RESEARCH_REQUIRES_SKILL_VERSION = "1.9.0"
+VERSION = "1.10.0"
+RESEARCH_REVISION = 2026122101
+# The portrait workflow calls check_multiview.py from the full skill.
+RESEARCH_REQUIRES_SKILL_VERSION = "1.10.0"
 
 
 def selected_files(root):

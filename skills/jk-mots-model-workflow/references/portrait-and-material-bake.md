@@ -27,7 +27,7 @@ Use this when a likeness softens in game, paint crosses onto adjacent surfaces, 
 
 ## Use the Blender-Sith texture tools
 
-Check the live tool catalog. The [portrait preview with examples](https://github.com/CodaLilitari/blender-sith/blob/024a35a1f1b8cdf74eebc846f0b93ca5e1c3ce86/docs/texture-jobs.md) adds three jobs. Earlier releases may lack them. Work on exported copies with an explicit MAT folder, one model at a time.
+Check the live tool catalog. The [1.4.0 texture guide](https://github.com/CodaLilitari/blender-sith/blob/v1.4.0-coda.1/docs/texture-jobs.md) adds three jobs. Earlier releases may lack them. Work on exported copies with an explicit MAT folder, one model at a time.
 
 1. Call `audit_uv_coverage` with `model_path`, `mat_dir` and `mip_levels` set to `[0, 2]` when both levels exist. Use `logical_size=256` only for 2.1 files targeting the capped grid. Use the same setting for preview and projection. Inspect `audit.uv_coverage.per_level` and the full report by material. Separate nonzero-area misses from lines and intentional point swatches. A successful job can still flag faces for review.
 2. Run `render_material_preview` to compare unlit MAT color with rigid joint IDs. For indexed pages include `cmp_path`. Use the same `center`, `span`, `size` and `yaw` on both exports. Use `key_path` and `frame` for a single pose. Keep camera and game validation separate.

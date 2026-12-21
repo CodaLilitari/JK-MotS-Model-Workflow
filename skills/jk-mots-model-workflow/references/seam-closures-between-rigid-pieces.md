@@ -62,10 +62,8 @@ In Blender-Sith this is `sith.model.seamClosures.closeSeams(model, keys)`, with
 `python -m sith.model.seamClosures body.3do out.3do --keys KEY_FOLDER --puppet PUP_FILE` from a
 shell; `--puppet` reads only the KEYs the PUP lists. `closeSeamsFiles` does the same from file to
 file, and the MCP companion's `close_seams` runs it as a job on copies of the files and writes the
-closed model into the job directory. It is on the
-branch `red/companion-models-20261221` and in no release yet: check the selected checkout before
-relying on it, as for any fork tool. The fork's `docs/seam-closures.md` has the parameters, the
-report and the limits.
+closed model into the job directory. Check the running companion for `close_seams`.
+The [Blender-Sith 1.4.0 seam guide](https://github.com/CodaLilitari/blender-sith/blob/v1.4.0-coda.1/docs/seam-closures.md) explains the parameters, report and limits.
 
 ## Check the exported joint in motion
 

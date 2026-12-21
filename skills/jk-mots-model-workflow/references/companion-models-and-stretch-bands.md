@@ -51,7 +51,7 @@ The source citations are in the Blender-Sith module docstrings named below and i
    angles then stay small and away from pitch +-90, and JK's linear interpolation of pitch/yaw/roll between
    entries stays close to the true rotation.
 
-In the Blender-Sith `red/companion-models-20261221` proposal, `sith.model.stretchBands` provides
+In Blender-Sith 1.4.0, `sith.model.stretchBands` provides
 `stretchFaces`, `bandLimits`, `bandPolygon`, `bandStretch`, `telescopeReach`, `triangleGrid`, `groupCells`,
 `fitRigid`, `restFrame`, `pyrFromMatrix`, `halfFrameDrift` and `allocateBands`.
 
@@ -113,7 +113,7 @@ KEYs only; a companion would raise them again. For an enemy driven by an AI clas
 
 Blender-Sith: `sith.model.companionModel` has `splitCompanions`, `companionPup`, `companionTemplate` and
 `companionCog`; `sith.audit.hierarchylinks.auditHierarchyLinks` checks the child/sibling links the engine walks
-(MCP tool `audit_hierarchy_links` on branch `red/companion-models-20261221`).
+(MCP tool `audit_hierarchy_links` in Blender-Sith 1.4.0).
 For examples, see `docs/companion-models.md` in the matching Blender-Sith checkout.
 Check each exported hierarchy for a single root at index 0 and valid stored links, including
 leaf and terminal entries. Verify each puppet and both KEYs in motion after splitting the model.
