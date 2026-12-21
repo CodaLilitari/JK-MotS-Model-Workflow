@@ -59,8 +59,10 @@ trap in its own folder: read the puppet, not the folder.
 
 In Blender-Sith this is `sith.model.seamClosures.closeSeams(model, keys)`, with
 `python -m sith.model.seamClosures body.3do out.3do --keys KEY_FOLDER --puppet PUP_FILE` from a
-shell; `--puppet` reads only the KEYs the PUP lists. It is on the
-branch `red/companion-models-20261214` and in no release yet: check the selected checkout before
+shell; `--puppet` reads only the KEYs the PUP lists. `closeSeamsFiles` does the same from file to
+file, and the MCP companion's `close_seams` runs it as a job on copies of the files and writes the
+closed model into the job directory. It is on the
+branch `red/companion-models-20261221` and in no release yet: check the selected checkout before
 relying on it, as for any fork tool. The fork's `docs/seam-closures.md` has the parameters, the
 report and the limits.
 
@@ -90,6 +92,10 @@ dark patch. The hole is closed; the patch is a texture decision for whoever owns
 - **A full mesh with nothing riding on it.** Split the piece onto an overflow node first; see
   [companion models and stretch bands](companion-models-and-stretch-bands.md). A new node changes
   the joint count every KEY of the package must allow, so it is a package change, not a body edit.
+  Blender-Sith's `sith.key.keyWriter.padKeyFilesJoints64` (in `master` since 19 December 2026)
+  rewrites a folder of text KEYs with `JOINTS 64` and leaves `NODES` and every track alone, and
+  `lintKeyHeader` reports `joints_below_model` for a KEY that was missed. The one body this was
+  left open on (six closures on a full torso, 358 KEYs at `JOINTS 20`) has not been rebuilt that way.
 - **A mounted rider, a joint inside one mesh.** Different problems.
 
 ## Measured

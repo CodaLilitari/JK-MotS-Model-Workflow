@@ -76,7 +76,9 @@ three corners share one dominant bone can still be pulled by the others.
 - **Mesh limits:** a mesh holds at most 512 vertices, 768 texture vertices and 512 faces (`rdModel3_Load`). Split a
   bigger part along its main axis (`chunkTriangles`; pass `textureKeys` so that texture vertices are counted too) and
   carry the rest on overflow nodes: children of the part's node with the same frame and an identity track. They count
-  against the 64 nodes. Run the fork's budget audit on the finished part either way.
+  against the 64 nodes. Run the fork's budget audit on the finished part either way. An overflow node raises the
+  node count, so the KEYs the model plays must declare at least as many `JOINTS`: `padKeyFilesJoints64` in
+  Blender-Sith pads a folder of text KEYs to `JOINTS 64` without touching a track.
 
 ### Clips from Unity bundles
 
@@ -106,7 +108,8 @@ companions in one call (`SendMessageEx(cog, user0, action, priority, flags, 0)`)
 KEYs only; a companion would raise them again. For an enemy driven by an AI class, see the next section.
 
 Blender-Sith: `sith.model.companionModel` has `splitCompanions`, `companionPup`, `companionTemplate` and
-`companionCog`; `sith.audit.hierarchylinks.auditHierarchyLinks` checks the child/sibling links the engine walks.
+`companionCog`; `sith.audit.hierarchylinks.auditHierarchyLinks` checks the child/sibling links the engine walks
+(MCP tool `audit_hierarchy_links` on branch `red/companion-models-20261221`).
 The fork's [companion-model guide](https://github.com/CodaLilitari/blender-sith/blob/red/companion-models-20261130/docs/companion-models.md)
 shows the calls.
 
