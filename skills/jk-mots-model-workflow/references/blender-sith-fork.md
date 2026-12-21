@@ -418,7 +418,18 @@ turn geoset-zero Blender import into a complete LOD-preserving round trip.
 
 ## Optional local MCP companion
 
-The optional 1.4.0 stdio companion exposes 13 tools. It can inspect or convert native files, check model/KEY binding, run regressions and build an extension. Its additional tools are `audit_budget`, `audit_segmentation`, `audit_articulation`, `audit_ground`, `lint_keys`, `audit_track_slots`, and `reseat_keys`. Configure the companion with the matching add-on and explicit input roots. Reports include section verdicts and input hashes; `reseat_keys` writes changed copies inside the job directory. A completed job can still report findings that require inspection. [MCP setup and tool arguments](https://github.com/CodaLilitari/blender-sith/blob/v1.4.0-coda.1/docs/MCP.md)
+The optional 1.4.0 stdio companion lists **23 tools by default**. Configure the matching add-on and explicit input roots. Check `server_info` and the live tool list before choosing a job.
+
+| Task | Default tools |
+| --- | --- |
+| Inspect the server, convert, test and package | `server_info`, `convert_3do_to_blend`, `run_regression`, `build_extension` |
+| Inspect geometry, budgets and joints | `inspect_3do`, `audit_budget`, `audit_hierarchy_links`, `audit_segmentation`, `audit_articulation`, `close_seams` |
+| Trace animation, binding, movement and slots | `inspect_motion_routes`, `audit_model_key`, `audit_motion`, `audit_ground`, `lint_keys`, `audit_track_slots`, `audit_slot_ownership`, `reseat_keys` |
+| Check and bake materials | `audit_mats`, `audit_editions`, `audit_uv_coverage`, `render_material_preview`, `bake_rgb565` |
+
+Explicit character roots enable seven additional tools for a total of **30**. These are `inspect_rig`, `audit_fbx_roundtrip`, `audit_deformation`, `audit_intersections`, `inspect_expression`, `render_comparison` and `render_motion_test`.
+
+Inspect section verdicts and input hashes in the reports. A completed job can still report defects. `reseat_keys` and `close_seams` write copies inside their job directories. See the [MCP setup and tool arguments](https://github.com/CodaLilitari/blender-sith/blob/v1.4.0-coda.1/docs/MCP.md).
 
 `inspect_3do` summarizes all parsed geosets. Conversion imports **geoset zero with placeholders**, disables neighboring MAT/CMP lookup, and cannot normalize JK 2.1 UVs using absent texture dimensions. Use the direct recipe above for textured inspection. `build_extension` does not publish or install; when configured with a Blender executable it also validates the exact ZIP. A Python-plus-`bpy` configuration cannot substitute for Blender CLI extension validation.
 

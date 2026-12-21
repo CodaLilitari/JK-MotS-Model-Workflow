@@ -7,9 +7,15 @@ Use this when an exported limb crosses the chest, a prop enters the opposite arm
 For a reported grip, idle or attack issue, identify one game, build, package hash, character, stance, camera and input. A working pose in the editor can still route to a different track in play.
 
 1. Inspect the mounted archive with RED `sed_archive`. Give Blender-Sith `inspect_motion_routes` the archive path and exact COG member where supported. Keep the body KEY, first-person KEY and adapter names as candidate routes. A RED `sed_cog_run` result describes its simulation.
-2. Use the `openjkdf2-runtime` skill to confirm the input, effective model and actual tracks or COG events in the target build. If an expected field is absent, report that gap. For a private mod use local GNS (`transport` set to `gns` where supported). Keep live relay access off. Record the kit source revision, engine commit and binary hash, then match the mod archive hash and loaded map on both seats. For a pair compare each player's own state. Save the logs before stopping it.
+2. Launch the target build with the intended mod. Record the engine commit or version, binary hash, mounted archive hash and loaded map. Trigger the input and confirm that the action fired. Compare the effective model, active tracks and COG events with the candidate routes using the evidence available in that build. Report missing fields as unverified.
 3. For a confirmed pose problem inspect the selected KEY with RED `sed_key_inspect`, then inspect the affected interval with Blender-Sith `audit_motion` and both hands against the solid prop in profile. Check the audit verdict separately from job success. Use `audit_track_slots` for evidence of an incompatible channel assignment. Keep the body, camera and equipped model matched to the failing case.
 4. Check the same exported move at normal speed through the player camera. A correct input, selected track and outcome justify a bounded non-reproduction report. Broaden the check for shared assets or release coverage when warranted.
+
+### Collect runtime evidence
+
+- **In the game**, record one uninterrupted view of the selected character, stance and camera from idle through the input, action and recovery. Keep the input timing, visible response and any relevant log lines together. If the game cannot expose a KEY name, describe the visible motion and leave the track identity open.
+- **With the optional [OpenJKDF2 MCP server](https://github.com/CodaLilitari/OpenJKDF2-MotS-Fixes/tree/main/tools/openjkdf2-mcp)**, check the live tool list and run `engine_doctor`. Record the kit revision. For single-player, use `session_start` with `puppet_trace` enabled. Use `session_input` to trigger the move and inspect `session_state` before and during it. Compare `puppetTracks` with the trace in `session_logs` to catch moves that finish between samples. Save the logs and captures before `session_stop`.
+- **For a private multiplayer mod**, use local `network_start` with `transport` set to `gns` and `allow_live_relay` disabled. Match the package hash and map on both seats. Use `network_state` to compare each player's own state before and after `network_input`. Capture both views with `network_capture`. Save both sets of evidence before `network_stop`.
 
 ## Start with one playable case
 

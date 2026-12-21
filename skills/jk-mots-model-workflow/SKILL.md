@@ -13,7 +13,7 @@ For a photoreal character or an optional head donor, use [separate body views an
 
 For a photoreal face, helmet or costume retexture, use the [Sith Assassin portrait and material bake](references/portrait-and-material-bake.md). Fit the features, mask each visible surface and check how much source detail survives the exported 3DO and MATs. Choose the UV scale and mip layout for the target renderer.
 
-For a targeted gameplay defect, use the [runtime check](references/motion-review.md#verify-the-live-route) with the companion `openjkdf2-runtime` skill.
+For a targeted gameplay defect, follow the [runtime check](references/motion-review.md#verify-the-live-route). Record the input and visible outcome in the target game. Use the optional OpenJKDF2 tools to identify the active tracks when available.
 
 For character or held-prop animation, start with [one move on one character](references/motion-review.md#start-with-one-playable-case). Follow its input and camera to the selected resources, check the exported motion in Blender-Sith, then trigger that case in the target game before expanding to other characters, moves and editions.
 
