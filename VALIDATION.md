@@ -1,4 +1,4 @@
-# Release validation — 1.10.0
+# Release validation — 1.10.1
 
 On Windows, the workflow suite ran 48 tests and the installation resolver ran 21. Both finished without errors or failures. Each skipped one symlink test on this host. To reproduce from the repository root, use Python with Pillow installed.
 
@@ -7,7 +7,7 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s skills/jk-mots-model-workflow/scripts -p test_resolve_install.py -v
 ```
 
-The [Blender-Sith release](https://github.com/CodaLilitari/blender-sith/releases/tag/v1.4.0-coda.1) carries separate validation for its extension and companion. Check the fitted portrait and the moving joints in your game before replacing an existing asset.
+The [Blender-Sith release](https://github.com/CodaLilitari/blender-sith/releases/tag/v1.4.1-coda.1) carries separate validation for its extension and companion. Check the fitted portrait and the moving joints in your game before replacing an existing asset.
 
 ## Workflow 1.9.0
 
@@ -139,7 +139,7 @@ Checked November 9, 2026. This documentation update adds a bounded historical pa
 - Parsed all 22 allowlisted JSON files and checked 253 relative file-link targets: none were missing. These checks do not claim every Markdown anchor or remote URL was verified. The two new public files passed a focused private-path and private-project-term scan.
 - The release builder syntax passed; only its version/research-revision constants changed. Final archive/feed hashes and publication readbacks are recorded separately. No historical release is replaced.
 
-## Version 1.4.0 evidence review
+## Version 1.4.1 evidence review
 
 Checked November 8, 2026. The update reviews existing source, artifacts and saved collaboration; it does not regenerate models/audio or rerun Blender or gameplay.
 

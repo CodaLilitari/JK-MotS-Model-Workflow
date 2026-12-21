@@ -9,10 +9,10 @@ import stat
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.10.0"
-RESEARCH_REVISION = 2026122101
-# The portrait workflow calls check_multiview.py from the full skill.
-RESEARCH_REQUIRES_SKILL_VERSION = "1.10.0"
+VERSION = "1.10.1"
+RESEARCH_REVISION = 2026122102
+# Match the audit link in SKILL.md with the reference heading in this revision.
+RESEARCH_REQUIRES_SKILL_VERSION = "1.10.1"
 
 
 def selected_files(root):

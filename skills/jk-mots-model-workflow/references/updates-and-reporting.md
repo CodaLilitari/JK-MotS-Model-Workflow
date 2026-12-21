@@ -50,7 +50,7 @@ without a package baseline can check but should install the complete skill ZIP
 before applying updates. Keep personal annotations in a separate file: an edited
 research reference is preserved and reported as a conflict, not silently replaced.
 
-Research revision **2026122101** requires workflow **1.10.0**. Install the full package to get `check_multiview.py` and the matching portrait, material and rigging guides. A research-only update cannot add the script.
+Research revision **2026122102** requires workflow **1.10.1**. Install the full package to get `check_multiview.py` and the matching portrait, material and rigging guides. A research-only update cannot add the script.
 
 Research revision **2026112603** accompanies workflow **1.8.3** and supports **1.8.0** installations. The updated [player idle guide](player-idle-slot-collisions.md) covers named facial and leg attachments across release roles. The example requires an updated Blender-Sith source checkout.
 

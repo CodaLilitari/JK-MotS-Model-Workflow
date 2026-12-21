@@ -1,5 +1,11 @@
 # Changes
 
+## 1.10.1 - 2026-12-21
+
+- Document manual and optional MCP runtime checks without a private skill dependency.
+- Match Blender-Sith 1.4.1, its 23 default tools and seven opt-in character tools.
+- Explain how to interpret final-interval joint motion and a reserved JK 2.1 hip slot.
+
 ## 1.10.0 — 2026-12-21
 
 - Include Red's companion rigs, stretch bands, hierarchy checks and seam closure workflow. Keep the original rig available while testing a copy against the relevant KEYs.
